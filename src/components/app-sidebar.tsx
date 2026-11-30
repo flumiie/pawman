@@ -62,12 +62,12 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton size="lg">
-              <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+              <div className="flex aspect-square size-6 items-center justify-center rounded-lg">
                 <Logo size={32} className="text-current" />
               </div>
               <div className="grid flex-1 text-left text-sm leading-tight">
                 <span className="truncate font-medium">PawMan</span>
-                <span className="truncate text-xs">Admin Dashboard</span>
+                <span className="truncate text-xs">Password Manager</span>
               </div>
               <ModeToggle />
             </SidebarMenuButton>
@@ -84,7 +84,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
           user={{
             name: displayName,
             email: userInfo?.identifier ?? "",
-            avatar: "",
+            avatar: userInfo?.avatar ?? "",
           }}
         />
       </SidebarFooter>

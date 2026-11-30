@@ -5,6 +5,7 @@ export interface UserInfo {
   identifier: string
   first_name: string
   last_name: string
+  avatar: string
 }
 
 export const registerUser = (
@@ -12,14 +13,22 @@ export const registerUser = (
   password: string,
   first_name: string,
   last_name: string,
+  avatar?: string
 ): Promise<boolean> =>
-  invoke<boolean>("register_user", { identifier, password, first_name, last_name })
+  invoke<boolean>("register_user", {
+    identifier,
+    password,
+    first_name,
+    last_name,
+    avatar,
+  })
 
-export const loginUser = (identifier: string, password: string): Promise<boolean> =>
-  invoke<boolean>("login_user", { identifier, password })
+export const loginUser = (
+  identifier: string,
+  password: string
+): Promise<boolean> => invoke<boolean>("login_user", { identifier, password })
 
 export const getUser = (identifier: string): Promise<UserInfo | null> =>
   invoke<UserInfo | null>("get_user", { identifier })
 
-export const clearSession = (): Promise<void> =>
-  invoke<void>("clear_session")
+export const clearSession = (): Promise<void> => invoke<void>("clear_session")

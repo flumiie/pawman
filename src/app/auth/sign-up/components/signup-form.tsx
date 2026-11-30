@@ -17,6 +17,7 @@ export function SignupForm({
   const [form, setForm] = useState({
     firstName: "",
     lastName: "",
+    avatar: "",
     identifier: "",
     password: "",
     confirmPassword: "",
@@ -47,7 +48,13 @@ export function SignupForm({
 
     setLoading(true)
     try {
-      const ok = await registerUser(form.identifier, form.password, form.firstName, form.lastName)
+      const ok = await registerUser(
+        form.identifier,
+        form.password,
+        form.firstName,
+        form.lastName,
+        form.avatar
+      )
       if (ok) {
         navigate("/login")
       } else {
@@ -62,7 +69,11 @@ export function SignupForm({
   }
 
   return (
-    <form className={cn("flex flex-col gap-6", className)} {...props} onSubmit={handleSubmit}>
+    <form
+      className={cn("flex flex-col gap-6", className)}
+      {...props}
+      onSubmit={handleSubmit}
+    >
       <div className="flex flex-col items-center gap-2 text-center">
         <h1 className="text-2xl font-bold">Create your account</h1>
         <p className="text-muted-foreground text-sm text-balance">
@@ -130,11 +141,17 @@ export function SignupForm({
           />
           <FieldLabel htmlFor="terms" className="text-sm">
             I agree to the{" "}
-            <a href="#" className="underline underline-offset-4 hover:text-primary">
+            <a
+              href="#"
+              className="underline underline-offset-4 hover:text-primary"
+            >
               Terms of Service
             </a>{" "}
             and{" "}
-            <a href="#" className="underline underline-offset-4 hover:text-primary">
+            <a
+              href="#"
+              className="underline underline-offset-4 hover:text-primary"
+            >
               Privacy Policy
             </a>
           </FieldLabel>
@@ -142,7 +159,11 @@ export function SignupForm({
         {error && (
           <p className="text-sm text-destructive text-center">{error}</p>
         )}
-        <Button type="submit" className="w-full cursor-pointer" disabled={loading}>
+        <Button
+          type="submit"
+          className="w-full cursor-pointer"
+          disabled={loading}
+        >
           {loading ? "Creating account…" : "Create Account"}
         </Button>
       </FieldGroup>
