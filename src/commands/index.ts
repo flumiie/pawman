@@ -11,6 +11,7 @@ export interface UserInfo {
 export const registerUser = (
   identifier: string,
   password: string,
+<<<<<<< HEAD
   first_name: string,
   last_name: string,
   avatar?: string
@@ -22,6 +23,12 @@ export const registerUser = (
     last_name,
     avatar,
   })
+=======
+  firstName: string,
+  lastName: string,
+): Promise<boolean> =>
+  invoke<boolean>("register_user", { identifier, password, firstName, lastName })
+>>>>>>> 16fbc6719d8f987b2d1be74c14d5e128242b3693
 
 export const loginUser = (
   identifier: string,
