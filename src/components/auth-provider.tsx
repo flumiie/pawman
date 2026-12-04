@@ -1,13 +1,13 @@
 "use client"
 
-import { useRef } from "react"
-import { useNavigate, Outlet } from "react-router-dom"
+import { useRef, type ReactNode } from "react"
+import { useNavigate } from "react-router-dom"
 import { AuthContext } from "../hooks/use-auth"
 import { useLocalStorage } from "../hooks/use-local-storage"
 import { loginUser, clearSession, getUser, UserInfo } from "../commands"
 import { useToast } from "@/hooks/use-toast"
 
-export const AuthProvider = () => {
+export const AuthProvider = ({ children }: { children?: ReactNode }) => {
   const { toast } = useToast()
   const [user, setUser] = useLocalStorage<string | null>("pawman_user", null)
   const [userInfo, setUserInfo] = useLocalStorage<UserInfo | null>("pawman_user_info", null)
@@ -43,7 +43,7 @@ export const AuthProvider = () => {
 
   return (
     <AuthContext.Provider value={{ user, userInfo, login, logout }}>
-      <Outlet />
+      {children}
     </AuthContext.Provider>
   )
 }

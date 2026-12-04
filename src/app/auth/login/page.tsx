@@ -17,7 +17,7 @@ export default function LoginPage() {
             </div>
             PawMan
           </span>
-          <ModeToggle variant="ghost" size="icon" />
+          <ModeToggle variant="ghost" />
         </div>
         <div className="flex flex-1 justify-center">
           <div className="w-full max-w-md">

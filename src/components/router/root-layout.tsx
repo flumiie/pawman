@@ -1,6 +1,5 @@
 import { Outlet, useNavigation } from "react-router-dom"
 
-import { LoadingSpinner } from "@/components/ui/loading-spinner"
 import { ErrorBoundary } from "@/components/error-boundary"
 
 /** Thin top bar shown while the next route's code is loading. */
@@ -25,14 +24,5 @@ export function RootLayout() {
         <Outlet />
       </ErrorBoundary>
     </>
-  )
-}
-
-/** Shown on the very first load, before any route has rendered. */
-export function RootFallback() {
-  return (
-    <div className="flex min-h-svh items-center justify-center">
-      <LoadingSpinner />
-    </div>
   )
 }

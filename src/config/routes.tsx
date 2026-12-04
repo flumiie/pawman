@@ -37,7 +37,7 @@ export const routes: RouteObject[] = [
         description="Please restart the app to continue."
       />
     ),
-    children: [{ path: "/", lazy: page(() => import("@/app/passwords/page")) }],
+    children: [{ path: "passwords", lazy: page(() => import("@/app/passwords/page")) }],
   },
 
   // Catch-all route for 404

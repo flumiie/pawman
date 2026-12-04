@@ -3,14 +3,15 @@
 import * as React from "react"
 import { Button } from "@/components/ui/button"
 import { CommandSearch, SearchTrigger } from "@/components/command-search"
-import { getAppUrl } from "@/lib/utils"
-import { SidebarTrigger } from "./ui/sidebar"
 import { Separator } from "./ui/separator"
 import { useTheme } from "@/hooks/use-theme"
+import { Settings as SettingsIcon } from "lucide-react"
+import { useSidebar } from "./ui/sidebar"
 
 export function SiteHeader() {
   const { theme } = useTheme()
   const [searchOpen, setSearchOpen] = React.useState(false)
+  const { toggleSidebar } = useSidebar()
 
   React.useEffect(() => {
     const down = (e: KeyboardEvent) => {
@@ -35,61 +36,23 @@ export function SiteHeader() {
             height: 55,
           }}
         >
-          <SidebarTrigger className="-ml-1" />
+          <div className="flex-1 max-w-sm">
+            <SearchTrigger onClick={() => setSearchOpen(true)} />
+          </div>
+          <div className="ml-auto flex items-center gap-2"></div>
           <Separator
             orientation="vertical"
             className="mx-1.5 data-vertical:self-center data-vertical:h-4"
           />
-          <div className="flex-1 max-w-sm">
-            <SearchTrigger onClick={() => setSearchOpen(true)} />
-          </div>
-          <div className="ml-auto flex items-center gap-2">
-            <Button
-              variant="ghost"
-              size="sm"
-              className="hidden sm:flex"
-              nativeButton={false}
-              render={
-                <a
-                  href="https://github.com/flumiie"
-                  rel="noopener noreferrer"
-                  target="_blank"
-                />
-              }
-            >
-              Blocks
-            </Button>
-            <Button
-              variant="ghost"
-              size="sm"
-              className="hidden sm:flex"
-              nativeButton={false}
-              render={
-                <a
-                  href={getAppUrl("/main/landing")}
-                  rel="noopener noreferrer"
-                  target="_blank"
-                />
-              }
-            >
-              Landing Page
-            </Button>
-            <Button
-              variant="ghost"
-              size="sm"
-              className="hidden sm:flex"
-              nativeButton={false}
-              render={
-                <a
-                  href="https://github.com/flumiie"
-                  rel="noopener noreferrer"
-                  target="_blank"
-                />
-              }
-            >
-              GitHub
-            </Button>
-          </div>
+          <Button
+            variant="ghost"
+            className="cursor-pointer"
+            onClick={() => {
+              //TODO: Open Settings Page, when in desktop mode, open the settings page in a popup instead
+            }}
+          >
+            <SettingsIcon />
+          </Button>
         </div>
       </header>
       <CommandSearch open={searchOpen} onOpenChange={setSearchOpen} />

@@ -1,10 +1,8 @@
 "use client"
 
 import * as React from "react"
-import { AppSidebar } from "@/components/app-sidebar"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
-import { useSidebarConfig } from "@/hooks/use-sidebar-config"
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar"
 
 interface BaseLayoutProps {
@@ -14,7 +12,11 @@ interface BaseLayoutProps {
 }
 
 export function BaseLayout({ children, title, description }: BaseLayoutProps) {
-  const { config } = useSidebarConfig()
+  // <AppSidebar
+  //   variant={config.variant}
+  //   collapsible={config.collapsible}
+  //   side={config.side}
+  // />
 
   return (
     <SidebarProvider
@@ -25,72 +27,31 @@ export function BaseLayout({ children, title, description }: BaseLayoutProps) {
           "--header-height": "calc(var(--spacing) * 14)",
         } as React.CSSProperties
       }
-      className={config.collapsible === "none" ? "sidebar-none-mode" : ""}
+      className="sidebar-none-mode"
     >
-      {config.side === "left" ? (
-        <>
-          <AppSidebar
-            variant={config.variant}
-            collapsible={config.collapsible}
-            side={config.side}
-          />
-          <SidebarInset>
-            <SiteHeader />
-            <div className="flex flex-1 flex-col">
-              <div className="@container/main flex flex-1 flex-col gap-2">
-                <div className="flex flex-col gap-4 py-4 md:gap-6 md:py-6">
-                  {title && (
-                    <div className="px-4 lg:px-6">
-                      <div className="flex flex-col gap-2">
-                        <h1 className="text-2xl font-bold tracking-tight">
-                          {title}
-                        </h1>
-                        {description && (
-                          <p className="text-muted-foreground">{description}</p>
-                        )}
-                      </div>
-                    </div>
-                  )}
-                  {children}
+      <SidebarInset>
+        <SiteHeader />
+        <div className="flex flex-1 flex-col">
+          <div className="@container/main flex flex-1 flex-col gap-2">
+            <div className="flex flex-col gap-4 py-4 md:gap-6 md:py-6">
+              {title && (
+                <div className="px-4 lg:px-6">
+                  <div className="flex flex-col gap-2">
+                    <h1 className="text-2xl font-bold tracking-tight">
+                      {title}
+                    </h1>
+                    {description && (
+                      <p className="text-muted-foreground">{description}</p>
+                    )}
+                  </div>
                 </div>
-              </div>
+              )}
+              {children}
             </div>
-            <SiteFooter />
-          </SidebarInset>
-        </>
-      ) : (
-        <>
-          <SidebarInset>
-            <SiteHeader />
-            <div className="flex flex-1 flex-col">
-              <div className="@container/main flex flex-1 flex-col gap-2">
-                <div className="flex flex-col gap-4 py-4 md:gap-6 md:py-6">
-                  {title && (
-                    <div className="px-4 lg:px-6">
-                      <div className="flex flex-col gap-2">
-                        <h1 className="text-2xl font-bold tracking-tight">
-                          {title}
-                        </h1>
-                        {description && (
-                          <p className="text-muted-foreground">{description}</p>
-                        )}
-                      </div>
-                    </div>
-                  )}
-                  {children}
-                </div>
-              </div>
-            </div>
-            <SiteFooter />
-          </SidebarInset>
-          <AppSidebar
-            variant={config.variant}
-            collapsible={config.collapsible}
-            side={config.side}
-          />
-        </>
-      )}
-
+          </div>
+        </div>
+        <SiteFooter />
+      </SidebarInset>
       {/* Theme Customizer */}
       {/* <ThemeCustomizerTrigger onClick={() => setThemeCustomizerOpen(true)} />
       <ThemeCustomizer
