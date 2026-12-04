@@ -25,6 +25,8 @@ struct UserRecord {
     first_name: String,
     #[serde(default)]
     last_name: String,
+    #[serde(default)]
+    avatar: String,
 }
 
 /// Public user info returned to the frontend (no secrets).
@@ -33,6 +35,8 @@ pub struct UserInfo {
     pub identifier: String,
     pub first_name: String,
     pub last_name: String,
+    #[serde(default)]
+    pub avatar: String,
 }
 
 struct AppState {
@@ -94,6 +98,7 @@ fn register_user(
     password: String,
     first_name: String,
     last_name: String,
+    avatar: Option<String>,
     state: State<'_, AppState>,
 ) -> Result<bool, String> {
     let identifier = identifier.trim().to_lowercase();
@@ -117,6 +122,7 @@ fn register_user(
             password_hash: hash,
             first_name: first_name.trim().to_string(),
             last_name: last_name.trim().to_string(),
+            avatar: avatar.unwrap_or_default(),
         });
     }
 
@@ -171,6 +177,7 @@ fn get_user(identifier: String, state: State<'_, AppState>) -> Result<Option<Use
             identifier: u.identifier.clone(),
             first_name: u.first_name.clone(),
             last_name: u.last_name.clone(),
+            avatar: u.avatar.clone(),
         }))
 }
 

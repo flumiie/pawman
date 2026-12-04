@@ -4,14 +4,10 @@ import * as React from "react"
 import { Button } from "@/components/ui/button"
 import { CommandSearch, SearchTrigger } from "@/components/command-search"
 import { Separator } from "./ui/separator"
-import { useTheme } from "@/hooks/use-theme"
 import { Settings as SettingsIcon } from "lucide-react"
-import { useSidebar } from "./ui/sidebar"
 
 export function SiteHeader() {
-  const { theme } = useTheme()
   const [searchOpen, setSearchOpen] = React.useState(false)
-  const { toggleSidebar } = useSidebar()
 
   React.useEffect(() => {
     const down = (e: KeyboardEvent) => {
@@ -31,7 +27,6 @@ export function SiteHeader() {
         <div
           className="flex w-full items-center gap-1 px-4 py-3 lg:gap-2 lg:px-6"
           style={{
-            backgroundColor: theme === "dark" ? "#0a0a0a" : "#fff",
             borderRadius: 16,
             height: 55,
           }}
