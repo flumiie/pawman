@@ -8,11 +8,13 @@ import { Checkbox } from "@/components/ui/checkbox"
 import { useState } from "react"
 import { useNavigate } from "react-router-dom"
 import { registerUser } from "@/commands"
+import { useToast } from "@/hooks/use-toast"
 
 export function SignupForm({
   className,
   ...props
 }: React.ComponentProps<"form">) {
+  const { toast } = useToast()
   const navigate = useNavigate()
   const [form, setForm] = useState({
     firstName: "",
@@ -24,25 +26,29 @@ export function SignupForm({
     terms: false,
   })
   const [loading, setLoading] = useState(false)
-  const [error, setError] = useState<string | null>(null)
 
   const update = (key: string, value: string | boolean) =>
     setForm((f) => ({ ...f, [key]: value }))
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    setError(null)
 
     if (form.password !== form.confirmPassword) {
-      setError("Passwords do not match.")
+      toast.add({ title: "Passwords do not match", type: "error" })
       return
     }
     if (form.password.length < 6) {
-      setError("Password must be at least 6 characters.")
+      toast.add({
+        title: "Password must be at least 6 characters",
+        type: "error",
+      })
       return
     }
     if (!form.terms) {
-      setError("Please agree to the Terms of Service and Privacy Policy.")
+      toast.add({
+        title: "Please agree to the Terms of Service and Privacy Policy.",
+        type: "error",
+      })
       return
     }
 
@@ -58,11 +64,14 @@ export function SignupForm({
       if (ok) {
         navigate("/login", { replace: true })
       } else {
-        setError("Registration failed — that identifier is already taken.")
+        toast.add({
+          title: "Registration failed — that identifier is already taken.",
+          type: "error",
+        })
       }
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : String(err)
-      setError(`Registration failed: ${msg}`)
+      toast.add({ title: `Registration failed: ${msg}`, type: "error" })
     } finally {
       setLoading(false)
     }
@@ -156,9 +165,6 @@ export function SignupForm({
             </a>
           </FieldLabel>
         </Field>
-        {error && (
-          <p className="text-sm text-destructive text-center">{error}</p>
-        )}
         <Button
           type="submit"
           className="w-full cursor-pointer"

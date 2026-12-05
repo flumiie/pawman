@@ -4,14 +4,18 @@ import * as React from "react"
 import { Button } from "@/components/ui/button"
 import { CommandSearch, SearchTrigger } from "@/components/command-search"
 import { Separator } from "./ui/separator"
-import { useTheme } from "@/hooks/use-theme"
 import { Settings as SettingsIcon } from "lucide-react"
+<<<<<<< HEAD
 import { useLocation, useNavigate } from "react-router-dom"
 
 export function SiteHeader() {
   const { theme } = useTheme()
   const navigate = useNavigate()
   const location = useLocation()
+=======
+
+export function SiteHeader() {
+>>>>>>> e513c55e00f168a53aacda6efe75aaa17810def5
   const [searchOpen, setSearchOpen] = React.useState(false)
 
   React.useEffect(() => {
@@ -32,7 +36,6 @@ export function SiteHeader() {
         <div
           className="flex w-full items-center gap-1 px-4 py-3 lg:gap-2 lg:px-6"
           style={{
-            backgroundColor: theme === "dark" ? "#0a0a0a" : "#fff",
             borderRadius: 16,
             height: 55,
           }}

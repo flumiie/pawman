@@ -16,6 +16,7 @@ import {
 } from "@/components/ui/command"
 import { Kbd } from "@/components/ui/kbd"
 import { data } from "@/data/passwords"
+import { useTheme } from "@/hooks/use-theme"
 
 interface SearchItem {
   title: string
@@ -108,12 +109,21 @@ export function CommandSearch({ open, onOpenChange }: CommandSearchProps) {
 }
 
 export function SearchTrigger({ onClick }: { onClick: () => void }) {
+  const { theme } = useTheme()
+
   return (
     <Button
       variant="outline"
       size="sm"
       onClick={onClick}
       className="relative w-full justify-start font-normal text-muted-foreground sm:pr-12 md:w-36 lg:w-56"
+      style={{
+        backgroundColor:
+          theme === "dark" ||
+          window.matchMedia("(prefers-color-scheme: dark)").matches
+            ? "#0a0a0a"
+            : "#fff",
+      }}
     >
       <Search data-icon="inline-start" />
       Search...
