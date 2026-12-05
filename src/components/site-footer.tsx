@@ -1,3 +1,4 @@
+import { appNameVer } from "@/lib/name"
 import { Heart } from "lucide-react"
 import { Link } from "react-router-dom"
 
@@ -6,7 +7,7 @@ export function SiteFooter() {
     <footer className="border-t bg-background">
       <div className="px-4 py-6 lg:px-6">
         <div className="flex flex-col items-center justify-center gap-2 text-center">
-          <p className="text-xs text-muted-foreground">PawMan v0.1.0</p>
+          <p className="text-xs text-muted-foreground">{appNameVer}</p>
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
             <span>Made with</span>
             <Heart className="size-4 fill-destructive text-destructive" />

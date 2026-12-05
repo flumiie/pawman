@@ -20,7 +20,7 @@ export function NotFoundError() {
         <div className="mt-6 flex items-center justify-center gap-4 md:mt-8">
           <Button
             className="cursor-pointer"
-            onClick={() => navigate("/main/passwords")}
+            onClick={() => navigate("/main/passwords", { replace: true })}
           >
             Go Back
           </Button>

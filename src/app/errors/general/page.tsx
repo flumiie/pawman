@@ -1,6 +1,5 @@
 import { Button } from "@/components/ui/button"
-import { AlertTriangle, RefreshCw, Home } from "lucide-react"
-import { useNavigate } from "react-router-dom"
+import { AlertTriangle, RefreshCw } from "lucide-react"
 import { Logo } from "@/components/logo"
 
 interface ErrorPageProps {
@@ -14,10 +13,7 @@ export default function ErrorPage({
   title = "Something went wrong",
   description = "An unexpected error occurred. You can try again or return home.",
 }: ErrorPageProps) {
-  const navigate = useNavigate()
-
   const handleRetry = () => window.location.reload()
-  const handleHome = () => navigate("/main/passwords")
 
   return (
     <div className="flex min-h-dvh flex-col items-center justify-center gap-6 p-6">
@@ -30,7 +26,9 @@ export default function ErrorPage({
       {/* Message */}
       <div className="text-center">
         <h1 className="text-2xl font-bold tracking-tight">{title}</h1>
-        <p className="mt-2 max-w-sm text-sm text-muted-foreground">{description}</p>
+        <p className="mt-2 max-w-sm text-sm text-muted-foreground">
+          {description}
+        </p>
 
         {error && (
           <details className="mx-auto mt-4 w-full max-w-md text-left">
@@ -46,10 +44,6 @@ export default function ErrorPage({
 
       {/* Actions */}
       <div className="flex flex-wrap justify-center gap-3 pt-2">
-        <Button variant="outline" className="cursor-pointer gap-1.5" onClick={handleHome}>
-          <Home className="size-4" />
-          Go Home
-        </Button>
         <Button className="cursor-pointer gap-1.5" onClick={handleRetry}>
           <RefreshCw className="size-4" />
           Try Again

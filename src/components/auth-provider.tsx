@@ -10,7 +10,10 @@ import { useToast } from "@/hooks/use-toast"
 export const AuthProvider = ({ children }: { children?: ReactNode }) => {
   const { toast } = useToast()
   const [user, setUser] = useLocalStorage<string | null>("pawman_user", null)
-  const [userInfo, setUserInfo] = useLocalStorage<UserInfo | null>("pawman_user_info", null)
+  const [userInfo, setUserInfo] = useLocalStorage<UserInfo | null>(
+    "pawman_user_info",
+    null
+  )
   const navigate = useNavigate()
   // Keep a stable ref so callbacks never capture a stale navigate/user state.
   const stateRef = useRef({ user, userInfo, navigate })
@@ -25,7 +28,7 @@ export const AuthProvider = ({ children }: { children?: ReactNode }) => {
         const info = await getUser(id)
         setUserInfo(info)
         setUser(id)
-        stateRef.current.navigate("/main/passwords")
+        stateRef.current.navigate("/main/passwords", { replace: true })
       } else {
         toast.add({ title: "Invalid credentials", type: "error" })
       }

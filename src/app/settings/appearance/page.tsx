@@ -3,7 +3,6 @@
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Controller, useForm } from "react-hook-form"
 import { z } from "zod"
-import { BaseLayout } from "@/components/layouts/base-layout"
 import {
   Field,
   FieldError,
@@ -12,7 +11,6 @@ import {
   FieldLegend,
   FieldSet,
 } from "@/components/ui/field"
-import { Button } from "@/components/ui/button"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import {
   Select,
@@ -22,6 +20,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
+import { useTheme } from "@/hooks/use-theme"
 
 const appearanceFormSchema = z.object({
   theme: z.enum(["light", "dark"]),
@@ -34,6 +33,7 @@ const appearanceFormSchema = z.object({
 type AppearanceFormValues = z.infer<typeof appearanceFormSchema>
 
 export default function AppearanceSettings() {
+  const { theme, setTheme } = useTheme()
   const form = useForm<AppearanceFormValues>({
     resolver: zodResolver(appearanceFormSchema),
     defaultValues: {
@@ -51,30 +51,37 @@ export default function AppearanceSettings() {
   }
 
   return (
-    <BaseLayout>
-      <div className="flex flex-col gap-6 px-4 lg:px-6">
-        <div>
-          <h1 className="text-3xl font-bold">Appearance</h1>
-          <p className="text-muted-foreground">
-            Customize the appearance of the application.
-          </p>
-        </div>
-        <form
-          onSubmit={form.handleSubmit(onSubmit)}
-          className="flex flex-col gap-6"
-        >
-          <FieldGroup>
-            {/* Theme Section */}
-            <Controller
-              control={form.control}
-              name="theme"
-              render={({ field, fieldState }) => (
+    <div className="flex flex-col gap-6 px-4 lg:px-6">
+      <div>
+        <h1 className="text-3xl font-bold">Appearance</h1>
+        <p className="text-muted-foreground">
+          Customize the appearance of the application.
+        </p>
+      </div>
+      <form
+        onSubmit={form.handleSubmit(onSubmit)}
+        className="flex flex-col gap-6"
+      >
+        <FieldGroup>
+          {/* Theme Section */}
+          <Controller
+            control={form.control}
+            name="theme"
+            render={({ field, fieldState }) => {
+              if (theme === "light") field.value = "light"
+              else field.value = "dark"
+
+              return (
                 <FieldSet data-invalid={fieldState.invalid}>
                   <FieldLegend>Theme</FieldLegend>
                   <RadioGroup
                     name={field.name}
                     value={field.value}
                     onValueChange={field.onChange}
+                    onChange={() => {
+                      if (field.value === "light") setTheme("dark")
+                      else setTheme("light")
+                    }}
                     className="flex gap-4"
                   >
                     <FieldLabel
@@ -142,175 +149,166 @@ export default function AppearanceSettings() {
                     <FieldError errors={[fieldState.error]} />
                   )}
                 </FieldSet>
-              )}
-            />
+              )
+            }}
+          />
 
-            <Controller
-              control={form.control}
-              name="fontFamily"
-              render={({ field, fieldState }) => (
-                <Field data-invalid={fieldState.invalid}>
-                  <FieldLabel htmlFor="appearance-font-family">
-                    Font Family
-                  </FieldLabel>
-                  <Select
-                    items={{
-                      inter: "Inter",
-                      roboto: "Roboto",
-                      system: "System Default",
-                    }}
-                    name={field.name}
-                    onValueChange={field.onChange}
-                    value={field.value}
+          <Controller
+            control={form.control}
+            name="fontFamily"
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid}>
+                <FieldLabel htmlFor="appearance-font-family">
+                  Font Family
+                </FieldLabel>
+                <Select
+                  items={{
+                    inter: "Inter",
+                    roboto: "Roboto",
+                    system: "System Default",
+                  }}
+                  name={field.name}
+                  onValueChange={field.onChange}
+                  value={field.value}
+                >
+                  <SelectTrigger
+                    id="appearance-font-family"
+                    aria-invalid={fieldState.invalid}
+                    className="cursor-pointer"
                   >
-                    <SelectTrigger
-                      id="appearance-font-family"
-                      aria-invalid={fieldState.invalid}
-                      className="cursor-pointer"
-                    >
-                      <SelectValue placeholder="Select a font" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectGroup>
-                        <SelectItem value="inter">Inter</SelectItem>
-                        <SelectItem value="roboto">Roboto</SelectItem>
-                        <SelectItem value="system">System Default</SelectItem>
-                      </SelectGroup>
-                    </SelectContent>
-                  </Select>
-                  {fieldState.invalid && (
-                    <FieldError errors={[fieldState.error]} />
-                  )}
-                </Field>
-              )}
-            />
-            <Controller
-              control={form.control}
-              name="fontSize"
-              render={({ field, fieldState }) => (
-                <Field data-invalid={fieldState.invalid}>
-                  <FieldLabel htmlFor="appearance-font-size">
-                    Font Size
-                  </FieldLabel>
-                  <Select
-                    items={{ small: "Small", medium: "Medium", large: "Large" }}
-                    name={field.name}
-                    onValueChange={field.onChange}
-                    value={field.value}
+                    <SelectValue placeholder="Select a font" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectGroup>
+                      <SelectItem value="inter">Inter</SelectItem>
+                      <SelectItem value="roboto">Roboto</SelectItem>
+                      <SelectItem value="system">System Default</SelectItem>
+                    </SelectGroup>
+                  </SelectContent>
+                </Select>
+                {fieldState.invalid && (
+                  <FieldError errors={[fieldState.error]} />
+                )}
+              </Field>
+            )}
+          />
+          <Controller
+            control={form.control}
+            name="fontSize"
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid}>
+                <FieldLabel htmlFor="appearance-font-size">
+                  Font Size
+                </FieldLabel>
+                <Select
+                  items={{ small: "Small", medium: "Medium", large: "Large" }}
+                  name={field.name}
+                  onValueChange={field.onChange}
+                  value={field.value}
+                >
+                  <SelectTrigger
+                    id="appearance-font-size"
+                    aria-invalid={fieldState.invalid}
+                    className="cursor-pointer"
                   >
-                    <SelectTrigger
-                      id="appearance-font-size"
-                      aria-invalid={fieldState.invalid}
-                      className="cursor-pointer"
-                    >
-                      <SelectValue placeholder="Select font size" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectGroup>
-                        <SelectItem value="small">Small</SelectItem>
-                        <SelectItem value="medium">Medium</SelectItem>
-                        <SelectItem value="large">Large</SelectItem>
-                      </SelectGroup>
-                    </SelectContent>
-                  </Select>
-                  {fieldState.invalid && (
-                    <FieldError errors={[fieldState.error]} />
-                  )}
-                </Field>
-              )}
-            />
+                    <SelectValue placeholder="Select font size" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectGroup>
+                      <SelectItem value="small">Small</SelectItem>
+                      <SelectItem value="medium">Medium</SelectItem>
+                      <SelectItem value="large">Large</SelectItem>
+                    </SelectGroup>
+                  </SelectContent>
+                </Select>
+                {fieldState.invalid && (
+                  <FieldError errors={[fieldState.error]} />
+                )}
+              </Field>
+            )}
+          />
 
-            {/* Layout Section */}
-            <Controller
-              control={form.control}
-              name="sidebarWidth"
-              render={({ field, fieldState }) => (
-                <Field data-invalid={fieldState.invalid}>
-                  <FieldLabel htmlFor="appearance-sidebar-width">
-                    Sidebar Width
-                  </FieldLabel>
-                  <Select
-                    items={{
-                      compact: "Compact",
-                      comfortable: "Comfortable",
-                      spacious: "Spacious",
-                    }}
-                    name={field.name}
-                    onValueChange={field.onChange}
-                    value={field.value}
+          {/* Layout Section */}
+          <Controller
+            control={form.control}
+            name="sidebarWidth"
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid}>
+                <FieldLabel htmlFor="appearance-sidebar-width">
+                  Sidebar Width
+                </FieldLabel>
+                <Select
+                  items={{
+                    compact: "Compact",
+                    comfortable: "Comfortable",
+                    spacious: "Spacious",
+                  }}
+                  name={field.name}
+                  onValueChange={field.onChange}
+                  value={field.value}
+                >
+                  <SelectTrigger
+                    id="appearance-sidebar-width"
+                    aria-invalid={fieldState.invalid}
+                    className="cursor-pointer"
                   >
-                    <SelectTrigger
-                      id="appearance-sidebar-width"
-                      aria-invalid={fieldState.invalid}
-                      className="cursor-pointer"
-                    >
-                      <SelectValue placeholder="Select sidebar width" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectGroup>
-                        <SelectItem value="compact">Compact</SelectItem>
-                        <SelectItem value="comfortable">Comfortable</SelectItem>
-                        <SelectItem value="spacious">Spacious</SelectItem>
-                      </SelectGroup>
-                    </SelectContent>
-                  </Select>
-                  {fieldState.invalid && (
-                    <FieldError errors={[fieldState.error]} />
-                  )}
-                </Field>
-              )}
-            />
-            <Controller
-              control={form.control}
-              name="contentWidth"
-              render={({ field, fieldState }) => (
-                <Field data-invalid={fieldState.invalid}>
-                  <FieldLabel htmlFor="appearance-content-width">
-                    Content Width
-                  </FieldLabel>
-                  <Select
-                    items={{
-                      fixed: "Fixed",
-                      fluid: "Fluid",
-                      container: "Container",
-                    }}
-                    name={field.name}
-                    onValueChange={field.onChange}
-                    value={field.value}
+                    <SelectValue placeholder="Select sidebar width" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectGroup>
+                      <SelectItem value="compact">Compact</SelectItem>
+                      <SelectItem value="comfortable">Comfortable</SelectItem>
+                      <SelectItem value="spacious">Spacious</SelectItem>
+                    </SelectGroup>
+                  </SelectContent>
+                </Select>
+                {fieldState.invalid && (
+                  <FieldError errors={[fieldState.error]} />
+                )}
+              </Field>
+            )}
+          />
+          <Controller
+            control={form.control}
+            name="contentWidth"
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid}>
+                <FieldLabel htmlFor="appearance-content-width">
+                  Content Width
+                </FieldLabel>
+                <Select
+                  items={{
+                    fixed: "Fixed",
+                    fluid: "Fluid",
+                    container: "Container",
+                  }}
+                  name={field.name}
+                  onValueChange={field.onChange}
+                  value={field.value}
+                >
+                  <SelectTrigger
+                    id="appearance-content-width"
+                    aria-invalid={fieldState.invalid}
+                    className="cursor-pointer"
                   >
-                    <SelectTrigger
-                      id="appearance-content-width"
-                      aria-invalid={fieldState.invalid}
-                      className="cursor-pointer"
-                    >
-                      <SelectValue placeholder="Select content width" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectGroup>
-                        <SelectItem value="fixed">Fixed</SelectItem>
-                        <SelectItem value="fluid">Fluid</SelectItem>
-                        <SelectItem value="container">Container</SelectItem>
-                      </SelectGroup>
-                    </SelectContent>
-                  </Select>
-                  {fieldState.invalid && (
-                    <FieldError errors={[fieldState.error]} />
-                  )}
-                </Field>
-              )}
-            />
-          </FieldGroup>
-
-          <div className="flex gap-2 mt-12">
-            <Button type="submit" className="cursor-pointer">
-              Save Preferences
-            </Button>
-            <Button variant="outline" type="button" className="cursor-pointer">
-              Cancel
-            </Button>
-          </div>
-        </form>
-      </div>
-    </BaseLayout>
+                    <SelectValue placeholder="Select content width" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectGroup>
+                      <SelectItem value="fixed">Fixed</SelectItem>
+                      <SelectItem value="fluid">Fluid</SelectItem>
+                      <SelectItem value="container">Container</SelectItem>
+                    </SelectGroup>
+                  </SelectContent>
+                </Select>
+                {fieldState.invalid && (
+                  <FieldError errors={[fieldState.error]} />
+                )}
+              </Field>
+            )}
+          />
+        </FieldGroup>
+      </form>
+    </div>
   )
 }

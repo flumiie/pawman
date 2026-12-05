@@ -3,7 +3,6 @@
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Controller, useForm } from "react-hook-form"
 import { z } from "zod"
-import { BaseLayout } from "@/components/layouts/base-layout"
 import {
   Card,
   CardContent,
@@ -110,8 +109,7 @@ export default function NotificationSettings() {
   }
 
   return (
-    <BaseLayout>
-      <div className="flex flex-col gap-6 px-4 lg:px-6">
+    <div className="flex flex-col gap-6 px-4 lg:px-6">
         <div>
           <h1 className="text-3xl font-bold">Notifications</h1>
           <p className="text-muted-foreground">
@@ -846,6 +844,5 @@ export default function NotificationSettings() {
           </div>
         </form>
       </div>
-    </BaseLayout>
   )
 }

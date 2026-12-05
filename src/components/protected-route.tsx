@@ -12,7 +12,10 @@ export const ProtectedRoute = () => {
       navigate("/login", { replace: true })
       return
     }
-    if (location.pathname !== "/main/passwords") {
+    if (
+      location.pathname !== "/main/passwords" &&
+      !location.pathname.startsWith("/settings")
+    ) {
       navigate("/main/passwords", { replace: true })
     }
   }, [data?.user, location.pathname, navigate])

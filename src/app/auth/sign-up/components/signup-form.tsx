@@ -56,7 +56,7 @@ export function SignupForm({
         form.avatar
       )
       if (ok) {
-        navigate("/login")
+        navigate("/login", { replace: true })
       } else {
         setError("Registration failed — that identifier is already taken.")
       }

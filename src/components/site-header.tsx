@@ -6,12 +6,13 @@ import { CommandSearch, SearchTrigger } from "@/components/command-search"
 import { Separator } from "./ui/separator"
 import { useTheme } from "@/hooks/use-theme"
 import { Settings as SettingsIcon } from "lucide-react"
-import { useSidebar } from "./ui/sidebar"
+import { useLocation, useNavigate } from "react-router-dom"
 
 export function SiteHeader() {
   const { theme } = useTheme()
+  const navigate = useNavigate()
+  const location = useLocation()
   const [searchOpen, setSearchOpen] = React.useState(false)
-  const { toggleSidebar } = useSidebar()
 
   React.useEffect(() => {
     const down = (e: KeyboardEvent) => {
@@ -48,7 +49,9 @@ export function SiteHeader() {
             variant="ghost"
             className="cursor-pointer"
             onClick={() => {
-              //TODO: Open Settings Page, when in desktop mode, open the settings page in a popup instead
+              if (location.pathname.includes("settings"))
+                navigate("/main/passwords", { replace: true })
+              else navigate("/settings", { replace: true })
             }}
           >
             <SettingsIcon />

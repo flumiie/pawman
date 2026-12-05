@@ -1,4 +1,3 @@
-import { BaseLayout } from "@/components/layouts/base-layout"
 import {
   Card,
   CardContent,
@@ -33,8 +32,7 @@ export default function ConnectionSettings() {
   const [dbConnected, setDbConnected] = useState(true)
 
   return (
-    <BaseLayout>
-      <div className="flex flex-col gap-6 px-4 lg:px-6">
+    <div className="flex flex-col gap-6 px-4 lg:px-6">
         <div>
           <h1 className="text-3xl font-bold">Connections</h1>
           <p className="text-muted-foreground">
@@ -365,6 +363,5 @@ export default function ConnectionSettings() {
           </Card>
         </div>
       </div>
-    </BaseLayout>
   )
 }
