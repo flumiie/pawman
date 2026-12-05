@@ -3,7 +3,7 @@ import { ThemeProvider } from "@/components/theme-provider"
 import { SidebarConfigProvider } from "@/contexts/sidebar-context"
 import { Toaster } from "@/components/ui/toast"
 import { RootLayout } from "@/components/router/root-layout"
-import { routes } from "@/config/routes"
+import { routes, preloadPages } from "@/config/routes"
 import { useEffect } from "react"
 import { initGTM } from "@/utils/analytics"
 import { AuthProvider } from "./components/auth-provider"
@@ -26,9 +26,10 @@ const router = createBrowserRouter(
 )
 
 function App() {
-  // Initialize GTM on app load
+  // Initialize GTM on app load and warm every lazy page chunk
   useEffect(() => {
     initGTM()
+    preloadPages()
   }, [])
 
   return (

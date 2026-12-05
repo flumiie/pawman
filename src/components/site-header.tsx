@@ -5,17 +5,11 @@ import { Button } from "@/components/ui/button"
 import { CommandSearch, SearchTrigger } from "@/components/command-search"
 import { Separator } from "./ui/separator"
 import { Settings as SettingsIcon } from "lucide-react"
-<<<<<<< HEAD
 import { useLocation, useNavigate } from "react-router-dom"
 
 export function SiteHeader() {
-  const { theme } = useTheme()
   const navigate = useNavigate()
   const location = useLocation()
-=======
-
-export function SiteHeader() {
->>>>>>> e513c55e00f168a53aacda6efe75aaa17810def5
   const [searchOpen, setSearchOpen] = React.useState(false)
 
   React.useEffect(() => {

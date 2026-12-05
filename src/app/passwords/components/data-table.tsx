@@ -130,7 +130,7 @@ const columns: ColumnDef<DataTableFeatures, z.infer<typeof schema>>[] = [
   {
     accessorKey: "status",
     header: "Icon",
-    cell: ({ row }) => (
+    cell: () => (
       <Badge variant="outline" className="w-6 text-muted-foreground px-1.5">
         {/* Favicon here */}
       </Badge>

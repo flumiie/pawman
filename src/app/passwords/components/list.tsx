@@ -12,7 +12,7 @@ export default function List(props: {
   // username: string
   // twofactorcode: number
 }) {
-  return props.data.map((d) => (
+  return props.data.map((d: any) => (
     <div
       className="pl-4 pr-4"
       onClick={() => {

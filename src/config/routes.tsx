@@ -64,3 +64,18 @@ export const routes: RouteObject[] = [
     lazy: page(() => import("@/app/errors/not-found/page")),
   },
 ]
+
+/**
+ * Fire every lazy route's import so its chunk is cached before first
+ * navigation — pages then mount instantly with no loading state.
+ * Self-maintaining: new pages added to `routes` are picked up automatically.
+ */
+export function preloadPages() {
+  const collect = (rs: RouteObject[]) => {
+    for (const r of rs) {
+      if (typeof r.lazy === "function") void r.lazy()
+      if (r.children) collect(r.children)
+    }
+  }
+  collect(routes)
+}
